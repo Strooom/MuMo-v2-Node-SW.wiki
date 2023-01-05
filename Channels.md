@@ -15,17 +15,19 @@ So proposed solution is to define a number of channels, one for each property to
 
 # Oversampling
 
-Each type of sensor may benefit from an amount of 'oversampling', ie. take multiple samples which are then **averaged **into a single measurement value. The result is often a better accuracy as well as filtering of some measurement noise.
+Each type of sensor may benefit from an amount of 'oversampling', ie. take multiple samples which are then **averaged **into a single measurement value. The result is often a better accuracy as well as filtering of some measurement noise. If oversampling is set to 0, there is no averaging.
 
 # Prescaler
 
-Further, not all measurements change with the same frequency. Eg. temperature may rise quite quickly, eg 1 degreee / minute, but barometric pressure, battery-level etc are changing much slower. So they can be sampled and transmitted less frequently.
+Further, not all measurements change with the same frequency. Eg. temperature may rise quite quickly, eg 1 degreee / minute, but barometric pressure, battery-level etc are changing much slower. So they can be sampled and transmitted less frequently. If prescaler is set to 0, sampling occurs at the maximum rate.
 
 For all sensor measurements, there is an overall samplingTime, which is the minimum time between two samples.
 Then for each channel, we implement a prescaler. A value of n indicates that we only sample each n-th samplingTime for this sensor.
 
 # Examples
 
-1. If samplingTime = 10 seconds, and for temperature we set overSampling = 5 and prescaler = 0, then we sample temperature every 10 seconds, we average 6 samples, and we send the result once per minute.
+Assume **samplingTime **= 10 seconds 
 
-2. if for batteryVoltage we set oversampling = 23 and prescaler = 359, then we sample it every hour (360 * 10 seconds), we average 24 measurements, so we send the battery level once every day.
+1. for **temperature **we set overSampling = 5 and prescaler = 0, then we sample temperature every 10 seconds, we average 6 samples, and we send the result once per minute.
+
+2. for **batteryVoltage **we set oversampling = 23 and prescaler = 359, then we sample it every hour (360 * 10 seconds), we average 24 measurements, so we send the battery level once every day.
