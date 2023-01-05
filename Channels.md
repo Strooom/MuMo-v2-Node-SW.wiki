@@ -1,1 +1,31 @@
-TBA
+Using LoRaWAN implies limiting the networking bandwidth to the minimum, so sending only the minimum **payload **and with the minimum **frequency**.
+
+# Channels
+
+Our node will have multiple sensors, and each sensor could have different payload and update frequency needs.
+So proposed solution is to define a number of channels, one for each property to be measured :
+* batteryLevel
+* temperature (note that there are several sources for temperature : BME680, STM32, ePaper display) they could use different channels
+* relativeHumidity
+* barometricPressure
+* lightIntensity
+* status : not really sensor measurement, but could report internal errors (nmbr of network failures, etc)
+* events : not really sensor measurement, but could report events such as : external power connected / removed, battery charging completed, ...
+* ...
+
+# Oversampling
+
+Each type of sensor may benefit from an amount of 'oversampling', ie. take multiple samples which are then **averaged **into a single measurement value. The result is often a better accuracy as well as filtering of some measurement noise.
+
+# Prescaler
+
+Further, not all measurements change with the same frequency. Eg. temperature may rise quite quickly, eg 1 degreee / minute, but barometric pressure, battery-level etc are changing much slower. So they can be sampled and transmitted less frequently.
+
+For all sensor measurements, there is an overall samplingTime, which is the minimum time between two samples.
+Then for each channel, we implement a prescaler. A value of n indicates that we only sample each n-th samplingTime for this sensor.
+
+# Examples
+
+1. If samplingTime = 10 seconds, and for temperature we set overSampling = 5 and prescaler = 0, then we sample temperature every 10 seconds, we average 6 samples, and we send the result once per minute.
+
+2. if for batteryVoltage we set oversampling = 23 and prescaler = 359, then we sample it every hour (360 * 10 seconds), we average 24 measurements, so we send the battery level once every day.
