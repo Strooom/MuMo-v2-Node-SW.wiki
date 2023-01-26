@@ -1,0 +1,2 @@
+1. all filenames are lowercase only. Reason is that some OS are case-insensitive, others are case-sensitive. Projects are more portable when files are just lowercase
+2. at the root of the project, there is a .clang-format file. In VSCode this will format all code to a consistent style
