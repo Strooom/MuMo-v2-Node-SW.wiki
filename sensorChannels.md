@@ -1,8 +1,12 @@
-Using LoRaWAN implies limiting the networking bandwidth to the minimum, so sending only the minimum **payload **and with the minimum **frequency**.
+Using LoRaWAN implies limiting the networking bandwidth to the minimum, so sending only the minimum **payload** and with the minimum **frequency**.
 
-# Channels
+Our node will have multiple sensors chips (we call them `sensorDevices`), and some sensors can measure multiple parameters, eg the BME680 measures temperature, relative humidity and barometric pressure. We call them `sensorChannels`.ice 
 
-Our node will have multiple sensors, and each sensor could have different payload and update frequency needs.
+So our unit has a collection of sensorDevices, and each sensorDevice has one or more sensorChannels.
+For each sensorChannel, we can set a number of parameters to control how often measurements are taken, and what happens with the results.
+
+
+ could have different payload and update frequency needs.
 So proposed solution is to define a number of channels, one for each property to be measured :
 * batteryLevel
 * temperature (note that there are several sources for temperature : BME680, STM32, ePaper display) they could use different channels
