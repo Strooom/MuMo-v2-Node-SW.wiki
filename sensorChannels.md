@@ -38,3 +38,4 @@ Example using the CLI : `ss 2 0 4 0` : sets the BME680 (device #2), temperature 
 Example using Downlink : using port 2, send 02 00 04 00
 
 Note : when configuring sensors via the Downlink, you can combine several configurations in a single message, to speed up configuring the whole device.
+Note : when sending a downlink via 'Messaging' in 'The Things Network' console, it expects hexadecimal bytes. So to send (eg) the value of 12 (one output every day) you need to send 02 00 0C 00
