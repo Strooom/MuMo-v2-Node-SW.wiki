@@ -11,7 +11,7 @@ Send a downlink with `port 1` and `<displayLineIndex 0...2><sensorDeviceIndex><s
 ## set sensor
 With this command you can configure a sensorChannel, similar to configuration via the [CLI](https://github.com/Strooom/MuMo-v2-Node-SW/wiki/Command-Line-Interface-%E2%80%90-CLI#ss).
 
-Send a downlink with `port 2` and `<sensorDeviceIndex><sensorChannelIndex><oversampling 0..3><outputFrequency 0..13>` as data (4 bytes per sensorChannel). ou can configure multiple sensorChannels in 1 downlink message. Example 
+Send a downlink with `port 2` and `<sensorDeviceIndex><sensorChannelIndex><oversampling 0..3><outputFrequency 0..13>` as data (4 bytes per sensorChannel). You can configure multiple sensorChannels in 1 downlink message. Example 
 `02 00 00 04 02 00 00 04` sets BME680-temperature and BME-humidity, both to no oversampling and output every 10 minutes.
 
 **Note** : when sending a downlink via 'Messaging' in 'The Things Network' console, it expects **hexadecimal** bytes. So to send (eg) the value of 12 (one output every day) you need to send 02 00 00 0C
