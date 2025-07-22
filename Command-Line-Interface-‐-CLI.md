@@ -20,9 +20,9 @@ local development build - Sun Jul 20 19:08:54 2025
 Creative Commons 4.0 - BY-NC-SA
 Type '?' for help
 ```
-# `?`
+## `?`
 show help
-# `gds`
+## `gds`
 get device status : shows basic info about the device, including which sensorDevices are present, how sensorChannels and display are configured, etc. Example
 ```
 UID     : 0080E11505474A54
@@ -47,7 +47,7 @@ display line 0 : BME680 - temperature
 display line 1 : BME680 - relativeHumidity
 display line 2 : TSL2591 - visibleLight
 ```
-# `gls`
+## `gls`
 get lorawan status : shows how LoRaWAN is configured, and state of the MAC Layer. Example
 ```
 radio enabled
@@ -79,7 +79,7 @@ Chan[13] : 0 Hz, 0, 5
 Chan[14] : 0 Hz, 0, 5
 Chan[15] : 0 Hz, 0, 5
 ```
-# `gms`
+## `gms`
 get measurements status : shows overview of recorded measurements. Example
 ```
 11323 measurements in 2496 groups
@@ -89,7 +89,7 @@ newoffset 71591 Tue Jul 22 11:10:27 2025
 ```
 **Note : **This command may take a few seconds, depending on the amount of measurements recorded in memory.
 
-# `ss`
+## `ss`
 set sensorChannel : configures the oversampling and output frequency of a sensorChannel.
 
 `ss <sensorDeviceIndex> <sensorChannelIndex> <oversampling 0..3> <outputFrequency 0..13>`
@@ -104,7 +104,7 @@ results in
 
 `BME680 - barometricPressure : averaging 2 samples, output every 1 hours`
 
-# `sd`
+## `sd`
 set display : configures which sensorChannels are shown on the display
 
 `sd <displayLineIndex 0...2> <sensorDeviceIndex> <sensorChannelIndex>`
@@ -117,7 +117,7 @@ results in
 
 `display line 0 set to BME680 - temperature`
 
-#`sn`
+## `sn`
 set name : sets the name of the device, shown on the display.
 
 `sn <tobename>`
