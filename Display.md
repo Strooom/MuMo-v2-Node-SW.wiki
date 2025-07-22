@@ -3,4 +3,4 @@ The display can show 3 different [sensorChannels](https://github.com/Strooom/MuM
 * via [LoRaWAN Downlink](https://github.com/Strooom/MuMo-v2-Node-SW/wiki/LoRaWAN-Downlink)
 
 
-Note: when configuring the display to show a sensorChannel, make sure this sensorChannel is also configured as enabled (outputting measurements). Showing a sensorChannel which is disabled will show value 0.
+**Note** : when configuring the display to show a sensorChannel, make sure this sensorChannel is also configured as enabled (outputting measurements). Showing a sensorChannel which is disabled will show value 0.
