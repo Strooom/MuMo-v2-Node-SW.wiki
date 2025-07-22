@@ -17,7 +17,7 @@ As different sensorDevices, can measure the same thing (eg. BME680-temperature, 
 # Discovery
 When the datalogger is started (by power-on or reset), the software will do a discovery to list all the sensorDevices which are present. Adding or removing sensorDevices requires a reset of the datalogger in order to update the list of present sensorDevices.
 
-Note: the internal battery is also treated as a sensorDevice, with 2 sensorChannels: voltage and percentCharged.
+**Note** : the internal battery is also treated as a sensorDevice, with 2 sensorChannels: voltage and percentCharged.
 
 # Configuring sensorChannels
 You may not need all sensorChannels, and furthermore you may want a different measurement period on different channels. Example : temperature may change rapidly so we measure it every 10 minutes, whereas battery voltage only needs one measurement per day.
