@@ -11,4 +11,3 @@ This display always shows a status bar at the bottom with the following info:
 * USB connection present or absent
 * LoRaWAN network signal strenght
 * battery charging level
-
