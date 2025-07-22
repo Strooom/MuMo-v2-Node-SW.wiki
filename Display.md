@@ -3,7 +3,7 @@ The display can show 3 different sensorChannels. These 3 'lines' are numbered 0 
 <line# 0..2> <deviceIndex> <channelIndex>
 
 Example via CLI : sd 0 2 0 will set the top line (#0) to BME680 (device #2) temperature (channel #0)
-Example via Downlink : send on port 2 data 00 02 00
+Example via Downlink : send on port **1** data 00 02 00
 
 Note: multiple lines may be configured in a single Downlink message
 
