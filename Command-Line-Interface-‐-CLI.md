@@ -115,4 +115,4 @@ Example : `sd 0 2 0`
 
 results in 
 
-'display line 0 set to BME680 - temperature'
+`display line 0 set to BME680 - temperature`
