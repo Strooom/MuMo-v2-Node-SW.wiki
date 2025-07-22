@@ -116,3 +116,10 @@ Example : `sd 0 2 0`
 results in 
 
 `display line 0 set to BME680 - temperature`
+
+#`sn`
+set name : sets the name of the device, shown on the display.
+
+`sn <tobename>`
+
+**Note** : name is limited to 8 characters, and even then it may not fit, so it's recommended to use short names.
