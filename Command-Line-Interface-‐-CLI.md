@@ -123,3 +123,6 @@ set name : sets the name of the device, shown on the display.
 `sn <tobename>`
 
 **Note** : name is limited to 8 characters, and even then it may not fit, so it's recommended to use short names.
+
+## `gm`
+get recorded measurements from internal memory. Output can be in human readable format (`gm`), or in CSV by adding an optional parameter 'csv' (`gm csv`)
